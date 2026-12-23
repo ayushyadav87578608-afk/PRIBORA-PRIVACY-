@@ -1,0 +1,320 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII discoverable user profile with E2EE public keys",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarColorHex": { "type": "string" },
+        "identityPublicKeyB64": { "type": "string" },
+        "signingPublicKeyB64": { "type": "string" },
+        "safetyKeyFingerprint": { "type": "string" },
+        "showOnlineStatus": { "type": "boolean" },
+        "showLastSeen": { "type": "boolean" },
+        "onlineStatus": { "type": "string", "enum": ["ONLINE", "OFFLINE", "HIDDEN"] },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "SUSPENDED", "BANNED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "username", "displayName", "identityPublicKeyB64",
+        "signingPublicKeyB64", "safetyKeyFingerprint", "showOnlineStatus",
+        "showLastSeen", "onlineStatus", "accountStatus", "createdAt", "updatedAt"
+      ]
+    },
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Owner-only PII and private account preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "fcmToken": { "type": "string" },
+        "hideNotificationPreviews": { "type": "boolean" },
+        "disappearingDefaultSeconds": { "type": "integer" },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "SUSPENDED", "BANNED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "hideNotificationPreviews", "disappearingDefaultSeconds",
+        "accountStatus", "createdAt", "updatedAt"
+      ]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Atomic unique @username reservation document",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["username", "userId", "createdAt"]
+    },
+    "DeviceSession": {
+      "title": "DeviceSession",
+      "description": "Registered device session and key fingerprint for user device management",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "deviceName": { "type": "string" },
+        "platform": { "type": "string" },
+        "keyFingerprint": { "type": "string" },
+        "revoked": { "type": "boolean" },
+        "lastActiveAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "deviceName", "platform", "keyFingerprint", "revoked", "lastActiveAt", "createdAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "User blocklist record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "blockedUserId": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "blockedUserId", "createdAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "Direct or group encrypted conversation metadata",
+      "type": "object",
+      "properties": {
+        "chatType": { "type": "string", "enum": ["DIRECT", "GROUP"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "adminUids": { "type": "array" },
+        "onlyAdminsCanSend": { "type": "boolean" },
+        "onlyAdminsCanAddMembers": { "type": "boolean" },
+        "disappearingSeconds": { "type": "integer" },
+        "keyVersion": { "type": "integer" },
+        "pinnedByUids": { "type": "array" },
+        "archivedByUids": { "type": "array" },
+        "typingUids": { "type": "array" },
+        "lastMessagePreviewCiphertextB64": { "type": "string" },
+        "lastMessageIvB64": { "type": "string" },
+        "lastMessageEphemeralPubKeyB64": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["ACTIVE", "DISABLED"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "chatType", "title", "memberUids", "adminUids", "onlyAdminsCanSend",
+        "onlyAdminsCanAddMembers", "disappearingSeconds", "keyVersion",
+        "pinnedByUids", "archivedByUids", "typingUids", "status",
+        "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "MemberKey": {
+      "title": "MemberKey",
+      "description": "X25519-wrapped AES-256-GCM group sender key per member",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "targetUid": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "keyVersion": { "type": "integer" },
+        "wrappedKeyCiphertextB64": { "type": "string" },
+        "ivB64": { "type": "string" },
+        "ephemeralPubKeyB64": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "chatId", "targetUid", "senderUid", "keyVersion", "wrappedKeyCiphertextB64",
+        "ivB64", "ephemeralPubKeyB64", "memberUids", "createdAt", "updatedAt"
+      ]
+    },
+    "EncryptedMessage": {
+      "title": "EncryptedMessage",
+      "description": "Zero-plaintext E2EE message envelope",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "messageType": { "type": "string", "enum": ["TEXT", "IMAGE", "VIDEO", "DOCUMENT", "VOICE", "SYSTEM"] },
+        "ciphertextB64": { "type": "string" },
+        "ivB64": { "type": "string" },
+        "ephemeralPubKeyB64": { "type": "string" },
+        "senderSignatureB64": { "type": "string" },
+        "aad": { "type": "string" },
+        "keyVersion": { "type": "integer" },
+        "mediaId": { "type": "string" },
+        "replyToMessageId": { "type": "string" },
+        "forwardedFrom": { "type": "boolean" },
+        "edited": { "type": "boolean" },
+        "deletedForEveryone": { "type": "boolean" },
+        "deletedForUids": { "type": "array" },
+        "readByUids": { "type": "array" },
+        "reactions": { "type": "object" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "chatId", "senderId", "memberUids", "messageType", "ciphertextB64",
+        "ivB64", "aad", "keyVersion", "forwardedFrom", "edited",
+        "deletedForEveryone", "deletedForUids", "readByUids", "reactions",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "EncryptedMediaBlob": {
+      "title": "EncryptedMediaBlob",
+      "description": "AES-256-GCM encrypted media payload",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "encryptedBytesB64": { "type": "string" },
+        "mediaIvB64": { "type": "string" },
+        "sha256B64": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "sizeBytes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "chatId", "senderId", "memberUids", "encryptedBytesB64",
+        "mediaIvB64", "sha256B64", "mimeType", "sizeBytes", "createdAt"
+      ]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "E2EE WebRTC signaling session and call history record",
+      "type": "object",
+      "properties": {
+        "callerId": { "type": "string" },
+        "calleeId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "callType": { "type": "string", "enum": ["VOICE", "VIDEO"] },
+        "status": { "type": "string", "enum": ["RINGING", "ACTIVE", "ENDED", "DECLINED", "MISSED"] },
+        "encryptedOfferSdp": { "type": "string" },
+        "offerIvB64": { "type": "string" },
+        "encryptedAnswerSdp": { "type": "string" },
+        "answerIvB64": { "type": "string" },
+        "ephemeralPubKeyB64": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "endedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "callerId", "calleeId", "participantUids", "callType", "status",
+        "durationSeconds", "createdAt", "updatedAt"
+      ]
+    },
+    "IceCandidateRecord": {
+      "title": "IceCandidateRecord",
+      "description": "WebRTC ICE candidate exchange document",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "sdpMid": { "type": "string" },
+        "sdpMLineIndex": { "type": "integer" },
+        "candidate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "participantUids", "sdpMid", "sdpMLineIndex", "candidate", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Privacy-preserving abuse report without plaintext messages",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["USER", "GROUP"] },
+        "reason": { "type": "string", "enum": ["SPAM", "HARASSMENT", "IMPERSONATION", "MALICIOUS_CONTENT", "OTHER"] },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "REVIEWED", "ACTION_TAKEN", "DISMISSED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetId", "targetType", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized PRIVORA administrator account",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string" },
+        "email": { "type": "string" },
+        "grantedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUid", "email", "grantedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Discoverable non-PII profile and E2EE public keys"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PrivateUser" },
+      "description": "Private user PII, FCM token, and security preferences"
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Unique @username reservation records"
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/DeviceSession" },
+      "description": "User registered device sessions"
+    },
+    "/users/{userId}/blocked/{blockedUserId}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "User blocked contacts"
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "Direct and group chat metadata"
+    },
+    "/chats/{chatId}/memberKeys/{memberUid}": {
+      "schema": { "$ref": "#/entities/MemberKey" },
+      "description": "Wrapped group E2EE keys per participant"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/EncryptedMessage" },
+      "description": "E2EE encrypted messages (strictly zero plaintext)"
+    },
+    "/chats/{chatId}/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/EncryptedMediaBlob" },
+      "description": "AES-256-GCM encrypted media blobs"
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "WebRTC call signaling & history"
+    },
+    "/calls/{callId}/candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidateRecord" },
+      "description": "WebRTC ICE candidates"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Moderation reports for admin review"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Platform administrators"
+    }
+  }
+}

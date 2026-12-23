@@ -1,0 +1,6 @@
+{
+  "name": "PRIVORA",
+  "description": "Your Privacy. Your World. Private end-to-end encrypted messaging, voice and video calling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

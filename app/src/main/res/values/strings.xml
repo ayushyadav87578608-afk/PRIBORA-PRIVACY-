@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">PRIVORA</string>
+    <string name="tagline">Your Privacy. Your World.</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="sign_in_with_phone">Continue with Phone</string>
+    <string name="e2ee_badge_label">End-to-End Encrypted</string>
+    <string name="notif_channel_messages">Encrypted Messages</string>
+    <string name="notif_channel_calls">Incoming Calls</string>
+    <string name="notif_hidden_preview">New encrypted message</string>
+</resources>
